@@ -1,127 +1,136 @@
-Smile Stalker - Image Smile Detection App
+# 😄 Smile Stalker - Image Smile Detection App
 
-A Streamlit web application that detects smiles in uploaded images using a pre-trained logistic regression model.
+**Smile Stalker** is a Streamlit-based web application that detects smiles in uploaded images using a **pre-trained Logistic Regression model**. The app processes the image, predicts smile probability, and displays results with a confidence score.
 
-🚀 Features
+---
 
-Image Upload: Support for JPG, PNG, and JPEG formats
+## ✨ Features
+- 📤 Image upload support (JPG, PNG, JPEG)
+- ⚡ Real-time smile detection
+- 📊 Confidence scoring slider
+- 🖥️ Simple and clean user interface
+- 🤖 Uses a pre-trained Logistic Regression model
 
-Real-time Processing: Instant smile detection on uploaded images
+---
 
-Confidence Scoring: Visual slider showing smile detection confidence percentage
+## 🛠 Installation
 
-User-Friendly Interface: Clean and intuitive web interface
-
-Pre-trained Model: Uses a trained logistic regression classifier
-
-🛠️ Installation
-
-Clone this repository:
-
-git clone <your-repository-url>
+### 1️⃣ Clone the repository
+```bash
+git clone <repo-url>
 cd smile-stalker
+```
 
-Install required dependencies:
-
+### 2️⃣ Install dependencies
+```bash
 pip install streamlit numpy scikit-learn joblib pillow
+```
+or
+```bash
+pip install -r requirements.txt
+```
 
-📦 Dependencies
+---
 
-streamlit - Web application framework
+## 📦 Dependencies
 
-numpy - Numerical computations
+- streamlit — Web app framework
+- numpy — Numerical computation
+- scikit-learn — Model utilities
+- joblib — Model serialization
+- pillow (PIL) — Image processing
 
-scikit-learn - Machine learning utilities
+---
 
-joblib - Model serialization
+## 🚀 Usage
 
-PIL (Pillow) - Image processing
-
-🎯 Usage
-
-Run the Streamlit app:
-
+### Run the app
+```bash
 streamlit run app.py
+```
 
-Open your web browser and go to http://localhost:8501
+Open in browser:
+```
+http://localhost:8501
+```
 
-Upload an image using the file uploader
+---
 
-View the results:
+## 🖼 App Output Includes
+- 🖼️ Uploaded image preview
+- 🎚️ Smile probability score (0-100%)
+- 😀 / 😐 Classification (Smiling / Not Smiling)
+- 📊 Confidence slider visualization
 
-Uploaded image preview
+---
 
-Smile score slider (0-100%)
+## 🔧 How It Works
 
-Classification result (smiling or not smiling)
+### 🖥 Image Preprocessing
+- Converts to grayscale
+- Resizes to 64×64 pixels
+- Flattens to 4096 features
+- StandardScaler normalization
 
-Confidence percentage
+### 🤖 Model Prediction
+- Logistic Regression classifier
+- Generates probability score
+- Outputs final classification + confidence percentage
 
-🔧 How It Works
+---
 
-Image Preprocessing:
-
-Converts image to grayscale
-
-Resizes to 64x64 pixels
-
-Flattens image to 1D array
-
-Applies standard scaling
-
-Model Prediction:
-
-Uses pre-trained logistic regression model
-
-Calculates probability of smiling
-
-Returns binary classification with confidence score
-
-📁 Project Structure
-
+## 📁 Project Structure
+```
 smile-stalker/
-├── app.py                 # Main Streamlit application
-├── smile_stalker.pkl     # Pre-trained model (not included in repo)
-├── scaler.pkl           # Fitted scaler (not included in repo)
-├── requirements.txt     # Python dependencies
-└── README.md           # Project documentation
+├── app.py                # Main Streamlit app
+├── smile_stalker.pkl     # Pre-trained model (not included)
+├── scaler.pkl            # Standard scaler (not included)
+├── requirements.txt      # Dependencies
+└── README.md             # Documentation
+```
 
-🎮 Model Details
+---
 
-Algorithm: Logistic Regression
+## 🧠 Model Details
+- Algorithm: Logistic Regression
+- Input: 64×64 grayscale image
+- Total Features: 4096
+- Output: Binary classification (smile / no smile)
+- Preprocessing: StandardScaler
 
-Input Size: 64x64 grayscale images (4096 features)
+---
 
-Output: Binary classification (smiling/not smiling) with probability score
+## ⚠ Important Note
+Model files are **not included**:
+- `smile_stalker.pkl`
+- `scaler.pkl`
 
-Preprocessing: StandardScaler for feature normalization
+To generate:
+```python
+joblib.dump(model, 'smile_stalker.pkl')
+joblib.dump(scaler, 'scaler.pkl')
+```
 
-⚠️ Note
+---
 
-The model files (smile_stalker.pkl and scaler.pkl) are not included in this repository. You'll need to:
+## 🔮 Future Enhancements
+- 📸 Real-time webcam detection
+- 📂 Batch image processing
+- 📈 Performance metrics dashboard
+- 🧠 CNN / Deep Learning architecture
+- 📤 Export results (CSV / PDF)
+- 🎨 UI theme customization
 
-Train your own model using a smile detection dataset
+---
 
-Save the model and scaler using joblib
+## 🤝 Contributing
+Contributions, issues, and feature requests are welcome!
 
-Update the file paths in the load_model() function
+---
 
-🔮 Future Enhancements
+## 📄 License
+Licensed under the **MIT License**.
 
-Support for real-time webcam smile detection
 
-Batch image processing
 
-Model performance metrics
-
-Different model architectures (CNN, etc.)
-
-Export functionality for results
-
-📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check issues page.
 
